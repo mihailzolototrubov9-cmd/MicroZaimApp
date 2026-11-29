@@ -13,16 +13,14 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: 6.0.x
-
-    - name: Add MySql Package
-      run: dotnet add MicroZaimApp/MicroZaimApp.csproj package MySql.Data
-
-    - name: Restore dependencies
-      run: dotnet restore MicroZaimApp/MicroZaimApp.csproj
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+      
+    - name: Setup NuGet
+      uses: NuGet/setup-nuget@v2
+      
+    - name: Restore NuGet packages
+      run: nuget restore MicroZaimApp/MicroZaimApp.csproj
       
     - name: Build
-      run: dotnet build MicroZaimApp/MicroZaimApp.csproj --no-restore
+      run: msbuild MicroZaimApp/MicroZaimApp.csproj /p:Configuration=Release
